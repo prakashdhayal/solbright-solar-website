@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../../components/Icon.astro';
+import InstallForm from '../../components/InstallForm.astro';
+import PageTop from '../../components/PageTop.astro';
+import SystemsTable from '../../components/SystemsTable.astro';
+import Base from '../../layouts/Base.astro';
+import wide from '../../assets/site/panel-rows-wide-sky.jpg';
+import { link } from '../../data/site';
+---
+
+<Base
+  title="Solar installation for homes and businesses | Solbright"
+  description="Solbright installs on-grid, off-grid and hybrid solar systems for homes, shops, factories and farms. See how an installation works, step by step, and ask for a site visit."
+>
+  <PageTop heading="Solar installation" lead="One team for the visit, the design, the material and the fitting." />
+  <section class="band">
+    <div class="wrap">
+      <h2>From first call to switch-on</h2>
+      <ol class="steps">
+        <li><strong>Site visit</strong>We measure the roof or ground, look for shade and check your electricity connection.</li>
+        <li><strong>Design and quote</strong>You get the system size, the material list and the price in writing.</li>
+        <li><strong>Installation</strong>Structure first, then panels, inverter, wiring and earthing.</li>
+        <li><strong>Switch-on</strong>We test the system with you and show you how to read what it produces.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="band blue-band">
+    <div class="wrap">
+      <h2><span class="nb">On-grid,</span> <span class="nb">off-grid</span> or hybrid</h2>
+      <SystemsTable />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap two">
+      <Picture class="photo-side" src={wide} alt="A long row of solar panels under a wide blue sky" formats={['avif', 'webp']} widths={[480, 900, 1300]} sizes="(min-width: 900px) 48vw, 100vw" />
+      <div>
+        <h2>Where will it go?</h2>
+        <p><strong>Homes.</strong> Rooftop systems sized from your bill, with a battery if power cuts are the problem.</p>
+        <p><strong>Businesses.</strong> Larger systems on roofs, sheds or ground for shops, factories, schools and farms.</p>
+        <div class="stack-actions">
+          <a class="btn blue" href={link('/installation/home/')}>Solar for homes <Icon name="arrow" size={18} /></a>
+          <a class="btn line" href={link('/installation/business/')}>Solar for businesses <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band grey" id="enquiry">
+    <div class="wrap two">
+      <div>
+        <h2>Ask for a site visit</h2>
+        <p>Send us the town and what the system should power. We’ll reply in the same chat.</p>
+      </div>
+      <InstallForm />
+    </div>
+  </section>
+</Base>

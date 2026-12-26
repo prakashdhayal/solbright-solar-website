@@ -1,0 +1,79 @@
+---
+/** One category: its filters, its table and a short buying guide. Everything comes from data/materials.ts. */
+import PageTop from '../../components/PageTop.astro';
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES, SAMPLE, type Category, type Row } from '../../data/materials';
+
+export const getStaticPaths = () => CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+const { c } = Astro.props as { c: Category };
+
+const optionsOf = (n: number) => [...new Set(c.rows.map((r) => r.is[n]))].sort((a, b) => (n === 0 && c.id === 'panels' ? a.localeCompare(b) : 0));
+/** As it reads in the enquiry: the name with the detail that tells it from its neighbours. */
+const listName = (r: Row) =>
+  [r.name, c.id === 'panels' ? r.is[0] : c.id === 'inverters' ? r.is[1] : '', c.id === 'panels' ? `${r.main} W` : r.main].filter(Boolean).join(', ');
+---
+
+<Base title={c.title} description={c.description}>
+  <PageTop heading={c.name} lead={c.lead} kind={c.id} up={{ href: '/materials/', label: 'All materials' }} />
+
+  <section class="band">
+    <div class="wrap">
+      {SAMPLE && <p class="sample">Sample list: typical types and figures, shown until Solbright’s own brands and models are added.</p>}
+      <form class="filters" id="filters" data-one={c.counted[0]} data-many={c.counted[1]}>
+        {c.filters.map((label, n) => (
+          <fieldset>
+            <legend>{label}</legend>
+            <label><input type="radio" name={`f${n}`} value="" checked /><span>All</span></label>
+            {optionsOf(n).map((o) => <label><input type="radio" name={`f${n}`} value={o} /><span>{o}</span></label>)}
+          </fieldset>
+        ))}
+        <p id="shown" role="status">{c.rows.length} {c.counted[1]}</p>
+      </form>
+
+      <table class="stack specs">
+        <thead><tr><th>Item</th><th>{c.mainColumn}</th>{c.columns.map((h) => <th>{h}</th>)}<th><span class="sr">Add</span></th></tr></thead>
+        <tbody>
+          {c.rows.map((r) => (
+            <tr data-is={JSON.stringify(r.is)}>
+              <th scope="row">{r.name}{c.id === 'panels' && <span class={r.is[0] === 'DCR' ? 'tag dcr' : 'tag'}>{r.is[0]}</span>}</th>
+              <td class="w" data-l={c.mainColumn}>{r.main}</td>
+              {r.cells.map((v, n) => <td data-l={c.columns[n]}>{v}</td>)}
+              <td class="act"><button class="btn line" type="button" data-add={r.id} data-name={listName(r)} data-unit={r.unit ?? c.unit} data-watts={r.watts}><span>Add to list</span></button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p id="none" hidden>Nothing matches both choices. Set one of them back to All.</p>
+    </div>
+  </section>
+
+  <section class="band blue-band">
+    <div class="wrap">
+      <h2>{c.guideTitle}</h2>
+      <dl class="guide">
+        {c.guide.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('.specs tbody tr')];
+  function apply() {
+    const pick = new FormData(form);
+    let shown = 0;
+    for (const row of rows) {
+      const is: string[] = JSON.parse(row.dataset.is!);
+      const ok = is.every((v, n) => !pick.get(`f${n}`) || pick.get(`f${n}`) === v);
+      row.hidden = !ok;
+      if (ok) shown++;
+    }
+    document.querySelector('#shown')!.textContent = `${shown} ${shown === 1 ? form.dataset.one : form.dataset.many}`;
+    document.querySelector<HTMLElement>('.specs')!.hidden = shown === 0;
+    document.querySelector<HTMLElement>('#none')!.hidden = shown > 0;
+  }
+  form.addEventListener('change', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  apply();
+</script>

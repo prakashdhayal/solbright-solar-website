@@ -1,0 +1,29 @@
+---
+import BranchList from '../components/BranchList.astro';
+import PageTop from '../components/PageTop.astro';
+import Tbd from '../components/Tbd.astro';
+import Base from '../layouts/Base.astro';
+import { CONTACT } from '../data/site';
+---
+
+<Base
+  title="Our branches | Solbright Solar Solution"
+  description="Find the Solbright Solar Solution branch nearest to you, to collect solar material or to meet the installation team."
+>
+  <PageTop heading="Our branches" lead="Collect material, see it before you buy, or meet the installation team." />
+  <section class="band">
+    <div class="wrap">
+      <BranchList />
+      <p class="brands"><strong>Opening hours</strong> {CONTACT.hours ?? <Tbd what="opening hours" />}</p>
+    </div>
+  </section>
+  <section class="band dealers">
+    <div class="wrap two">
+      <h2>Coming to collect?</h2>
+      <div>
+        <p>Send your list first. We’ll confirm which branch has the material, so you don’t make the trip for nothing.</p>
+        <button class="btn ink" type="button" data-open-list>Open your enquiry list</button>
+      </div>
+    </div>
+  </section>
+</Base>

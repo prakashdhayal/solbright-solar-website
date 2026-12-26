@@ -1,0 +1,20 @@
+---
+/** The installation enquiry: written out as a WhatsApp message by scripts/list.ts. One per page. */
+import Icon from './Icon.astro';
+import { WHATSAPP } from '../data/site';
+
+const PLACES = ['Home', 'Shop or office', 'Factory', 'Farm', 'School or hospital'] as const;
+interface Props { place?: (typeof PLACES)[number] }
+const { place } = Astro.props;
+---
+
+<form id="install-form" class="form" action={WHATSAPP} method="get" target="_blank" novalidate>
+  <div class="field"><label for="i-name">Your name</label><input id="i-name" name="name" autocomplete="name" required maxlength="80" /></div>
+  <div class="field"><label for="i-mobile">Mobile number</label><input id="i-mobile" name="mobile" type="tel" autocomplete="tel" required maxlength="16" /></div>
+  <div class="field"><label for="i-town">Town or village</label><input id="i-town" name="town" autocomplete="address-level2" required maxlength="80" /></div>
+  <div class="field"><label for="i-place">Solar for</label><select id="i-place" name="place">{PLACES.map((p) => <option selected={p === place}>{p}</option>)}</select></div>
+  <div class="field wide"><label for="i-message">Anything else (optional)</label><textarea id="i-message" name="message" rows="3" maxlength="600"></textarea></div>
+  <button class="btn orange wide" type="submit"><Icon name="whatsapp" size={20} />Send on WhatsApp</button>
+  <p class="note wide">Opens WhatsApp with your message written out. This website keeps nothing.</p>
+  <p class="wide" role="status"></p>
+</form>

@@ -1,0 +1,39 @@
+---
+import Icon from '../components/Icon.astro';
+import PageTop from '../components/PageTop.astro';
+import Base from '../layouts/Base.astro';
+import { link } from '../data/site';
+---
+
+<Base
+  title="Solar material supply for dealers and installers | Solbright"
+  description="Dealers, shops and installers: send Solbright one list of panels, inverters, structures and cables with quantities, and get one quote for the whole bill of material."
+>
+  <PageTop heading="For dealers and installers" lead="Buying for a shop or for a customer’s site, you can send the full bill of material in one message." kind="structures" />
+  <section class="band">
+    <div class="wrap">
+      <h2>How an order works</h2>
+      <ol class="steps">
+        <li><strong>Build your list</strong>Add each item and its quantity. The list totals the panel kW as you go.</li>
+        <li><strong>Send it on WhatsApp</strong>Choose “Dealer or shop” or “Installer”, and give the town for delivery.</li>
+        <li><strong>Agree the quote</strong>We confirm the day’s price, what is in stock and how it reaches you.</li>
+        <li><strong>Collect or receive</strong>Pick up from a branch, or arrange delivery with us.</li>
+      </ol>
+      <div class="stack-actions">
+        <a class="btn blue" href={link('/materials/')}>Start with the materials <Icon name="arrow" size={18} /></a>
+        <button class="btn line" type="button" data-open-list>Open your enquiry list</button>
+      </div>
+    </div>
+  </section>
+  <section class="band dealers">
+    <div class="wrap two">
+      <h2>What to send for a faster quote</h2>
+      <ol>
+        <li><strong>Panels</strong><span>Watts, DCR or non-DCR, and how many.</span></li>
+        <li><strong>Inverter</strong><span>Capacity, single or three phase, and whether a battery is needed.</span></li>
+        <li><strong>Structure</strong><span>Flat roof, metal shed or ground, and the kW it carries.</span></li>
+        <li><strong>Delivery</strong><span>The town, and the date you need the material on site.</span></li>
+      </ol>
+    </div>
+  </section>
+</Base>

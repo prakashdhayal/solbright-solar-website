@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import PageTop from '../components/PageTop.astro';
+import Tbd from '../components/Tbd.astro';
+import Base from '../layouts/Base.astro';
+import { PROJECTS, link } from '../data/site';
+---
+
+<Base
+  title="Solar projects by Solbright Solar Solution"
+  description="Solar systems installed by Solbright Solar Solution, with the place, the size in kW and the kind of system."
+>
+  <PageTop heading="Projects" lead="Systems we have installed, with the place, the size and the kind of system." />
+  <section class="band">
+    <div class="wrap">
+      <ul class="branches" role="list">
+        {PROJECTS.length > 0
+          ? PROJECTS.map((p) => (
+              <li>
+                {p.photo && <Picture class="photo-side" src={p.photo} alt={`Solar panels installed in ${p.place}`} formats={['avif', 'webp']} widths={[400, 800]} sizes="(min-width: 760px) 33vw, 100vw" />}
+                <h2>{p.place}</h2>
+                <p>{p.kw} kW, {p.system}, {p.year}</p>
+              </li>
+            ))
+          : ['A home system', 'A business system', 'A ground system'].map((n) => <li><h2>{n}</h2><p><Tbd what="photo, place, kW and year" /></p></li>)}
+      </ul>
+      <div class="stack-actions"><a class="btn blue" href={link('/installation/')}>How an installation works <Icon name="arrow" size={18} /></a></div>
+    </div>
+  </section>
+</Base>

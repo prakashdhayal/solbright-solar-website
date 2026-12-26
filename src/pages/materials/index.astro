@@ -1,0 +1,29 @@
+---
+import CategoryCells from '../../components/CategoryCells.astro';
+import PageTop from '../../components/PageTop.astro';
+import Tbd from '../../components/Tbd.astro';
+import Base from '../../layouts/Base.astro';
+import { PANEL_BRANDS } from '../../data/site';
+---
+
+<Base
+  title="Solar materials: panels, inverters, batteries and more | Solbright"
+  description="Everything for a solar system from one supplier: panels, inverters, batteries, mounting structures, cables, protection and earthing. Build a list and ask for a price."
+>
+  <PageTop heading="Solar materials" lead="Everything a system needs, from the panel to the earth pit. Pick a category, add quantities, and send one list." />
+  <section class="band">
+    <div class="wrap">
+      <CategoryCells />
+      <p class="brands"><strong>Brands in stock</strong> {PANEL_BRANDS.length > 0 ? PANEL_BRANDS.join(', ') : <Tbd what="brand names" />}</p>
+    </div>
+  </section>
+  <section class="band dealers">
+    <div class="wrap two">
+      <h2>Not sure what goes with what?</h2>
+      <div>
+        <p>Add the panels first, then tell us the site and the kW in the chat. We’ll help you match the inverter, structure and cable to them.</p>
+        <button class="btn ink" type="button" data-open-list>Open your enquiry list</button>
+      </div>
+    </div>
+  </section>
+</Base>

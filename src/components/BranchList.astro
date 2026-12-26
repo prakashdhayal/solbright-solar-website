@@ -1,0 +1,10 @@
+---
+import Tbd from './Tbd.astro';
+import { BRANCHES } from '../data/site';
+---
+
+<ul class="branches" role="list">
+  {BRANCHES.length > 0
+    ? BRANCHES.map((b) => <li><h2>{b.town}</h2><p>{b.address}</p><p>{b.phone}</p></li>)
+    : ['First', 'Second', 'Third'].map((n) => <li><h2>{n} branch</h2><p><Tbd what="town, address and phone" /></p></li>)}
+</ul>

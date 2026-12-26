@@ -1,0 +1,20 @@
+---
+/** The six categories, laid out as the cells of one panel. */
+import Icon from './Icon.astro';
+import Product from './Product.astro';
+import { CATEGORIES } from '../data/materials';
+import { link } from '../data/site';
+---
+
+<ul class="cells" role="list">
+  {CATEGORIES.map((c) => (
+    <li class={c.id}>
+      <Product kind={c.id} />
+      <div>
+        <h2>{c.name}</h2>
+        <p>{c.text}</p>
+        <a class={c.id === 'panels' ? 'btn blue' : 'btn line'} href={link(`/materials/${c.slug}/`)} aria-label={`Browse ${c.name.toLowerCase()}`}>Browse <Icon name="arrow" size={18} /></a>
+      </div>
+    </li>
+  ))}
+</ul>

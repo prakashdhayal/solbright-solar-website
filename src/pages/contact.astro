@@ -1,0 +1,41 @@
+---
+import InstallForm from '../components/InstallForm.astro';
+import PageTop from '../components/PageTop.astro';
+import Tbd from '../components/Tbd.astro';
+import Base from '../layouts/Base.astro';
+import { CONTACT, link } from '../data/site';
+---
+
+<Base
+  title="Contact Solbright Solar Solution"
+  description="Contact Solbright Solar Solution for solar materials or a solar installation: phone, WhatsApp, email and branches."
+>
+  <PageTop heading="Contact us" lead="For material, send your list. For an installation, use the form below." />
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Buying material?</h2>
+        <p>Add what you need to the enquiry list. It reaches us as one message with every quantity in it.</p>
+        <div class="stack-actions">
+          <a class="btn blue" href={link('/materials/')}>See the materials</a>
+          <button class="btn line" type="button" data-open-list>Open your enquiry list</button>
+        </div>
+      </div>
+      <ul class="plain-list">
+        <li><strong>Phone and WhatsApp</strong><br />{CONTACT.phone ? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> : <Tbd what="phone and WhatsApp" />}</li>
+        <li><strong>Email</strong><br />{CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : <Tbd what="email" />}</li>
+        <li><strong>Opening hours</strong><br />{CONTACT.hours ?? <Tbd what="opening hours" />}</li>
+        <li><strong>Addresses</strong><br /><a href={link('/branches/')}>See our branches</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band grey" id="enquiry">
+    <div class="wrap two">
+      <div>
+        <h2>Ask about an installation</h2>
+        <p>Tell us where the site is and what it powers. A photo of your last electricity bill, sent in the same chat, helps us size the system.</p>
+      </div>
+      <InstallForm />
+    </div>
+  </section>
+</Base>

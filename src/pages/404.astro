@@ -1,0 +1,16 @@
+---
+import PageTop from '../components/PageTop.astro';
+import Base from '../layouts/Base.astro';
+import { link } from '../data/site';
+---
+
+<Base title="Page not found | Solbright Solar Solution" description="This page does not exist on the Solbright website." noindex>
+  <PageTop heading="This page isn’t here" lead="The address may have changed, or it was typed with a mistake." />
+  <section class="band">
+    <div class="wrap stack-actions">
+      <a class="btn blue" href={link('/materials/')}>See the materials</a>
+      <a class="btn line" href={link('/installation/')}>See installation</a>
+      <a class="btn line" href={link('/')}>Go to the home page</a>
+    </div>
+  </section>
+</Base>

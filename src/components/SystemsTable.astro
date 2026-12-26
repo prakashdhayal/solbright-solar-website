@@ -1,0 +1,17 @@
+---
+/** On-grid, off-grid and hybrid side by side. */
+const SYSTEMS = [
+  { name: 'On-grid', battery: 'No', cut: 'Stops', suits: 'Places with steady supply that want a lower bill' },
+  { name: 'Off-grid', battery: 'Yes', cut: 'Keeps running', suits: 'Farms and sites with no reliable connection' },
+  { name: 'Hybrid', battery: 'Yes', cut: 'Runs chosen loads', suits: 'Homes and shops that lose power often' },
+];
+---
+
+<table class="stack systems">
+  <thead><tr><th>System</th><th>Battery</th><th>In a power cut</th><th>Suits</th></tr></thead>
+  <tbody>
+    {SYSTEMS.map((s) => (
+      <tr><th scope="row">{s.name}</th><td data-l="Battery">{s.battery}</td><td data-l="In a power cut">{s.cut}</td><td data-l="Suits">{s.suits}</td></tr>
+    ))}
+  </tbody>
+</table>

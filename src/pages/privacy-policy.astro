@@ -1,0 +1,26 @@
+---
+import PageTop from '../components/PageTop.astro';
+import Tbd from '../components/Tbd.astro';
+import Base from '../layouts/Base.astro';
+import { COMPANY, CONTACT, link } from '../data/site';
+---
+
+<Base title="Privacy policy | Solbright Solar Solution" description="What the Solbright Solar Solution website does with your details: the forms, the enquiry list, WhatsApp and hosting.">
+  <PageTop heading="Privacy policy" lead="This website has no accounts, no database and no tracking. Updated 26 December 2026." />
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>The forms</h2>
+        <p>What you type into a form is written into a WhatsApp message on your own device. It reaches {COMPANY.name} only when you press Send in WhatsApp. The website itself does not receive or store it.</p>
+        <h2>The enquiry list</h2>
+        <p>The items and quantities in your list are saved in your own browser so they are still there when you come back. Remove the items, or clear this site’s data in your browser, and they are gone.</p>
+        <h2>After you contact us</h2>
+        <p>We use your name, number, town and message to answer you, to quote, and to carry out the order or installation you ask for. WhatsApp handles messages under its own privacy policy.</p>
+        <h2>Hosting</h2>
+        <p>The site is served by GitHub Pages. GitHub may log visitors’ IP addresses for security, under its own privacy statement.</p>
+        <h2>Your choices</h2>
+        <p>To see, correct or delete what we hold about you, <a href={link('/contact/')}>contact us</a>{CONTACT.email ? <> at {CONTACT.email}</> : <> at <Tbd what="email" /></>}.</p>
+      </div>
+    </div>
+  </section>
+</Base>

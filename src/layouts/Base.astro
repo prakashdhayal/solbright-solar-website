@@ -1,0 +1,129 @@
+---
+/** Every page: head, header with the enquiry list button, footer, the list itself (a <dialog>) and the phone's bar. */
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/public-sans';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Tbd from '../components/Tbd.astro';
+import { CATEGORIES } from '../data/materials';
+import { BRANCHES, COMPANY, CONTACT, NAV, PREVIEW, SITE_URL, WHATSAPP, link } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description } = Astro.props;
+const noindex = Astro.props.noindex || PREVIEW;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: COMPANY.name,
+  legalName: COMPANY.legalName,
+  url: `${SITE_URL}/`,
+  ...(CONTACT.phone ? { telephone: CONTACT.phone } : {}),
+  ...(CONTACT.email ? { email: CONTACT.email } : {}),
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <meta name="theme-color" content="#12389a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={COMPANY.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={link('/')} aria-label={`${COMPANY.name} - home`}>
+          <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#12389a" d="M0 0h15v15H0zM0 17h15v15H0zM17 17h15v15H17z" /><path fill="#ff6a2b" d="M17 0h15v15H17z" /></svg>
+          <span><strong>Solbright</strong> Solar Solution</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          {NAV.map((n) => <a href={link(n.href)} aria-current={Astro.url.pathname === link(n.href) ? 'page' : Astro.url.pathname.startsWith(link(n.href)) ? 'true' : undefined}>{n.label}</a>)}
+        </nav>
+        <button class="btn blue list-btn" type="button" data-open-list>Enquiry list <b data-count>0</b></button>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Menu">{NAV.map((n) => <a href={link(n.href)}>{n.label}</a>)}</nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p class="foot-name">Solbright</p>
+        <div class="foot-cols">
+          <div>
+            <p>Solar materials supply and solar installation.</p>
+            <p>{BRANCHES.length ? BRANCHES.map((b) => b.town).join(', ') : <Tbd what="branch towns" />}</p>
+          </div>
+          <nav aria-label="Footer">
+            {CATEGORIES.map((c) => <a href={link(`/materials/${c.slug}/`)}>{c.name}</a>)}
+          </nav>
+          <nav aria-label="Company">
+            {NAV.map((n) => <a href={link(n.href)}>{n.label}</a>)}
+          </nav>
+          <div>
+            <p>{CONTACT.phone ? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a> : <Tbd what="phone and WhatsApp" />}</p>
+            <p>{CONTACT.email ? <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> : <Tbd what="email" />}</p>
+            <p>{CONTACT.hours ?? <Tbd what="opening hours" />}</p>
+          </div>
+        </div>
+        <p class="legal">© {new Date().getFullYear()} {COMPANY.legalName} <a href={link('/privacy-policy/')}>Privacy policy</a></p>
+      </div>
+    </footer>
+
+    <nav class="bar" aria-label="Quick actions">
+      {CONTACT.phoneHref && <a href={CONTACT.phoneHref}><Icon name="phone" size={20} />Call</a>}
+      <a href={link('/contact/#enquiry')}><Icon name="home" size={20} />Get installed</a>
+      <button type="button" data-open-list><Icon name="quote" size={20} />List <b data-count>0</b></button>
+    </nav>
+
+    <dialog id="list" aria-labelledby="list-title">
+      <div class="list-in">
+        <div class="list-head">
+          <h2 id="list-title">Your enquiry list</h2>
+          <button type="button" class="x" data-close aria-label="Close the list"><Icon name="close" size={22} /></button>
+        </div>
+        <p class="list-empty">Nothing here yet. Add panels or other materials, set how many you need, and send it all in one WhatsApp message.</p>
+        <div class="list-full">
+          <ul data-rows role="list"></ul>
+          <p class="total" data-total></p>
+          <form class="form" action={WHATSAPP} method="get" target="_blank" novalidate>
+            <div class="field"><label for="l-name">Your name</label><input id="l-name" name="name" autocomplete="name" required maxlength="80" /></div>
+            <div class="field"><label for="l-mobile">Mobile number</label><input id="l-mobile" name="mobile" type="tel" autocomplete="tel" required maxlength="16" /></div>
+            <div class="field"><label for="l-town">Deliver to (town)</label><input id="l-town" name="town" autocomplete="address-level2" required maxlength="80" /></div>
+            <div class="field">
+              <label for="l-buyer">Buying as</label>
+              <select id="l-buyer" name="buyer"><option>Dealer or shop</option><option>Installer</option><option>For my own use</option></select>
+            </div>
+            <button class="btn orange wide" type="submit"><Icon name="whatsapp" size={20} />Ask for today’s price</button>
+            <p class="note wide">Opens WhatsApp with your list written out. This website keeps nothing; the list stays in your browser.</p>
+            <p class="wide" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      import '../scripts/list.ts';
+    </script>
+  </body>
+</html>

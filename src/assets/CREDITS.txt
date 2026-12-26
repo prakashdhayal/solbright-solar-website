@@ -1,0 +1,5 @@
+Stand-in photos (site/) are from Unsplash, free to use under the Unsplash License (https://unsplash.com/license).
+Replace them with Solbright's own photos when they arrive. Each is https://images.unsplash.com/<id> below.
+
+site/blue-panels-close.jpg     photo-1521618755572-156ae0cdd74d
+site/panel-rows-wide-sky.jpg   photo-1508514177221-188b1cf16e9d

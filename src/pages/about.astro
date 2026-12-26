@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import PageTop from '../components/PageTop.astro';
+import Tbd from '../components/Tbd.astro';
+import Base from '../layouts/Base.astro';
+import close from '../assets/site/blue-panels-close.jpg';
+import { ABOUT, COMPANY, link } from '../data/site';
+---
+
+<Base
+  title="About Solbright Solar Solution"
+  description="Solbright Solar Solution trades in solar materials and installs complete solar systems. Read what we do and who we work with."
+>
+  <PageTop heading="About Solbright" lead="We trade in solar materials, and we install them." />
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>One company, both sides of the job</h2>
+        <p>{COMPANY.name} supplies panels, inverters, batteries, structures, cables and protection to dealers, installers and people building their own system. Our installation team fits the same material on homes and businesses.</p>
+        <p>{ABOUT.story ?? <Tbd what="when the company began, who runs it, what it is known for" />}</p>
+      </div>
+      <Picture class="photo-side" src={close} alt="Close view of blue solar panels in a row" formats={['avif', 'webp']} widths={[480, 900, 1300]} sizes="(min-width: 900px) 48vw, 100vw" />
+    </div>
+  </section>
+  <section class="band blue-band">
+    <div class="wrap">
+      <h2>Who we work with</h2>
+      <dl class="guide">
+        <div><dt>Dealers and shops</dt><dd>Material by the piece or in bulk. <a href={link('/dealers/')}>How dealers buy</a></dd></div>
+        <div><dt>Installers</dt><dd>The full bill of material for a site, from one list. <a href={link('/materials/')}>See the materials</a></dd></div>
+        <div><dt>Homes</dt><dd>A rooftop system, from the visit to switch-on. <a href={link('/installation/home/')}>Solar for homes</a></dd></div>
+        <div><dt>Businesses and farms</dt><dd>Larger systems on roofs, sheds and ground. <a href={link('/installation/business/')}>Solar for businesses</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>

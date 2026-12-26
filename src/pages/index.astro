@@ -1,0 +1,100 @@
+---
+import { Picture } from 'astro:assets';
+import BranchList from '../components/BranchList.astro';
+import CategoryCells from '../components/CategoryCells.astro';
+import Icon from '../components/Icon.astro';
+import InstallForm from '../components/InstallForm.astro';
+import Product from '../components/Product.astro';
+import SystemsTable from '../components/SystemsTable.astro';
+import Tbd from '../components/Tbd.astro';
+import Base from '../layouts/Base.astro';
+import close from '../assets/site/blue-panels-close.jpg';
+import wide from '../assets/site/panel-rows-wide-sky.jpg';
+import { CONTACT, PANEL_BRANDS, link } from '../data/site';
+
+---
+
+<Base
+  title="Solar panels, inverters and installation | Solbright Solar Solution"
+  description="Solbright Solar Solution supplies solar panels, inverters, batteries, structures and cables to dealers, installers and homes, and installs complete solar systems."
+>
+  <section class="hero">
+    <div class="wrap"><h1>Buy the solar material. Or have us install it.</h1></div>
+    <div class="doors">
+      <a class="door buy" href={link('/materials/')}>
+        <Product kind="panels" class="door-art" />
+        <span class="door-text">
+          <strong>Buy solar materials</strong>
+          <span>Panels, inverters, batteries, structures and cables, for dealers, installers and your own site.</span>
+          <span class="go">See materials <Icon name="arrow" size={22} /></span>
+        </span>
+      </a>
+      <a class="door install" href={link('/installation/')}>
+        <Picture src={close} alt="" formats={['avif', 'webp']} widths={[480, 900, 1400]} sizes="(min-width: 760px) 50vw, 100vw" loading="eager" fetchpriority="high" />
+        <span class="door-text">
+          <strong>Get solar installed</strong>
+          <span>A complete system for your home, shop or factory, from site visit to switch-on.</span>
+          <span class="go">See installation <Icon name="arrow" size={22} /></span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band" id="materials">
+    <div class="wrap">
+      <div class="head">
+        <h2>What we supply</h2>
+        <p>Add what you need to one list and send it on WhatsApp. Rates move often, so we quote the day’s price.</p>
+      </div>
+      <CategoryCells />
+      <p class="brands"><strong>Brands in stock</strong> {PANEL_BRANDS.length ? PANEL_BRANDS.join(', ') : <Tbd what="brand names" />}</p>
+    </div>
+  </section>
+
+  <section class="band dealers" id="dealers">
+    <div class="wrap two">
+      <div>
+        <h2>Dealers and installers: send the whole bill of material at once</h2>
+        <a class="btn ink" href={link('/dealers/')}>How dealers buy <Icon name="arrow" size={18} /></a>
+      </div>
+      <ol>
+        <li><strong>Build the list</strong><span>Panels, inverters, structure and cable, each with its quantity. The list adds up the panel kW for you.</span></li>
+        <li><strong>Send it on WhatsApp</strong><span>One message, with your town and how you buy.</span></li>
+        <li><strong>Get one quote back</strong><span>Price, stock and delivery are agreed with you directly. Nothing is paid on this website.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band blue-band" id="installation">
+    <div class="wrap">
+      <div class="head">
+        <h2>Three kinds of system. Power cuts decide which.</h2>
+        <p>We visit the site, look at the roof and the load, and fit the system that matches how you use electricity.</p>
+      </div>
+      <Picture class="wide-photo" src={wide} alt="A long row of solar panels under a wide blue sky" formats={['avif', 'webp']} widths={[640, 1100, 1800]} sizes="(min-width: 1240px) 1240px, 100vw" />
+      <SystemsTable />
+      <a class="btn orange more" href={link('/installation/')}>How an installation works <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
+  <section class="band" id="branches">
+    <div class="wrap">
+      <div class="head">
+        <h2>Our branches</h2>
+        <p>Collect material or meet the installation team at the branch nearest to you.</p>
+      </div>
+      <BranchList />
+    </div>
+  </section>
+
+  <section class="band grey" id="enquiry">
+    <div class="wrap two">
+      <div>
+        <h2>Ask about an installation</h2>
+        <p>Tell us where the site is and what it powers. A photo of your last electricity bill, sent in the same chat, helps us size the system.</p>
+        <p>{CONTACT.phone ? <a href={CONTACT.phoneHref}>Call {CONTACT.phone}</a> : <Tbd what="phone and WhatsApp" />}</p>
+      </div>
+      <InstallForm />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,67 @@
+---
+/** Solar for homes, and for businesses. */
+import Base from '../../layouts/Base.astro';
+import InstallForm from '../../components/InstallForm.astro';
+import PageTop from '../../components/PageTop.astro';
+
+const PAGES = [
+  {
+    place: 'home', preset: 'Home', kind: 'batteries',
+    title: 'Home solar installation: rooftop systems | Solbright',
+    description: 'Rooftop solar for houses: what decides the size, whether you need a battery, and what to keep ready before a site visit. Ask Solbright for an installation.',
+    heading: 'Solar for homes', lead: 'A rooftop system sized to your electricity bill, not to the largest number that fits.',
+    h2: 'What decides the right system',
+    facts: [
+      ['Your units', 'The monthly units on your bill set the size. In most of India 1 kW of panels makes roughly 4 units a day, averaged over the year.'],
+      ['Your roof', 'Plan for about 6 to 10 square metres of unshaded space per kW, depending on the panel and the row spacing.'],
+      ['Power cuts', 'An on-grid system stops when the grid does, for the safety of people working on the line. If you need backup, ask for a hybrid.'],
+      ['Your connection', 'The sanctioned load and the phase on your bill affect what the electricity company will allow.'],
+    ],
+    ready: ['Your latest electricity bill', 'A few photos of the roof, including anything that throws shade', 'What must keep running in a power cut', 'The number of floors, for the cable run'],
+  },
+  {
+    place: 'business', preset: 'Factory', kind: 'inverters',
+    title: 'Commercial solar installation: shops, factories, farms | Solbright',
+    description: 'Solar for shops, factories, schools and farms: how daytime load, roof type and working hours shape the system. Ask Solbright for a site visit.',
+    heading: 'Solar for businesses', lead: 'Most businesses use power while the sun is up, which is when a solar system gives it.',
+    h2: 'What shapes a business system',
+    facts: [
+      ['Daytime load', 'Power used as it is made needs no battery. We look at what runs between morning and evening, and on which days.'],
+      ['The roof', 'Metal sheds take light rails clamped to the sheet. We check the sheet, the purlins and how old they are before we plan.'],
+      ['Working hours', 'Fitting is planned around your work. The final connection needs a short shutdown, agreed with you first.'],
+      ['Room to grow', 'If the load will rise, leave space on the roof and in the panel board from the start.'],
+    ],
+    ready: ['Electricity bills for the last 12 months', 'The roof drawing, or its length and width', 'Your working hours and weekly holiday', 'Generator details, if there is one'],
+  },
+] as const;
+
+export function getStaticPaths() {
+  return ['home', 'business'].map((place) => ({ params: { place } }));
+}
+const p = PAGES.find((x) => x.place === Astro.params.place)!;
+---
+
+<Base title={p.title} description={p.description}>
+  <PageTop heading={p.heading} lead={p.lead} kind={p.kind} up={{ href: '/installation/', label: 'Installation' }} />
+  <section class="band blue-band">
+    <div class="wrap">
+      <h2>{p.h2}</h2>
+      <dl class="guide">{p.facts.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap two">
+      <h2>Keep these ready for the visit</h2>
+      <ul class="plain-list">{p.ready.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  </section>
+  <section class="band grey" id="enquiry">
+    <div class="wrap two">
+      <div>
+        <h2>Ask for a site visit</h2>
+        <p>Send us the town and what the system should power. We’ll reply in the same chat.</p>
+      </div>
+      <InstallForm place={p.preset} />
+    </div>
+  </section>
+</Base>

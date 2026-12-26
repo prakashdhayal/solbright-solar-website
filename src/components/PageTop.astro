@@ -1,0 +1,18 @@
+---
+/** The pale blue head of every inner page. */
+import Product from './Product.astro';
+import { link } from '../data/site';
+interface Props { heading: string; lead: string; kind?: string; up?: { href: string; label: string } }
+const { heading, lead, kind, up } = Astro.props;
+---
+
+<section class:list={['page-top', { plain: !kind }]}>
+  <div class="wrap">
+    <div>
+      {up && <a class="crumb" href={link(up.href)}>{up.label}</a>}
+      <h1>{heading}</h1>
+      <p>{lead}</p>
+    </div>
+    {kind && <Product kind={kind} />}
+  </div>
+</section>
